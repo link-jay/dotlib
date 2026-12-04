@@ -13,15 +13,9 @@
      default))
  '(display-line-numbers-type 'visual)
  '(package-selected-packages
-   '(
-     gruber-darker-theme
-     magit
-     multiple-cursors
-     yasnippet
-     lua-mode
-     zig-mode
-     markdown-mode
-     ))
+   '(gruber-darker-theme magit multiple-cursors yasnippet lua-mode
+			 zig-mode markdown-mode))
+ '(safe-local-variable-values '((python-shell-interpreter . "venv/bin/python")))
  '(warning-suppress-log-types '((use-package))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
