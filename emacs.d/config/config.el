@@ -6,12 +6,6 @@
 (add-to-list 'package-archives '("gnu" . "https://elpa.gnu.org/packages/") t)
 (package-initialize)
 
-(unless package-archive-contents
-  (package-refresh-contents))
-
-;; 自动安装 custom.el 里记录的包
-(package-install-selected-packages t)
-
 ;; 关闭保存的一些设置
 (setq make-backup-files nil
       auto-save-default nil
@@ -21,21 +15,22 @@
 (tool-bar-mode -1)
 (menu-bar-mode -1)
 (scroll-bar-mode -1)
-(add-to-list 'default-frame-alist '(undecorated . t))
 
 ;; 关闭启动页
 (setq inhibit-startup-screen t)
 
 ;; 设置背景透明
-(set-frame-parameter nil 'alpha-background 80)
+(dolist (p '((undecorated . t)
+             (alpha-background . 80)))
+  (add-to-list 'default-frame-alist p)
+  (add-to-list 'initial-frame-alist p))
 
 ;; 设置行号
 (global-display-line-numbers-mode 1)
 
 ;; 设置字体
-(set-face-attribute 'default nil
-                    :family "Fira Code"
-                    :height 210)
+(set-face-attribute 'default nil :family "Fira Code" :height 210)
+
 ;; 改光标
 (setq-default cursor-type 'bar)
 
@@ -58,5 +53,15 @@
 ;; (add-hook 'compilation-filter-hook
 ;;           (lambda () (ansi-color-apply-on-region (point-min) (point-max))))
 
-;; yasnippet
-(yas-global-mode 1)
+(defun final-init ()
+  ;; 包索引为空时刷新
+  (unless package-archive-contents
+    (package-refresh-contents))
+
+  ;; 自动安装 custom.el 里记录的包
+  (package-install-selected-packages t)
+
+  ;; yasnippet
+  (yas-global-mode 1)
+  )
+(add-hook 'after-init-hook 'final-init)

@@ -7,12 +7,11 @@
 
 (defun my/shut-window () (interactive)
        (kill-buffer)
-       (if (> (count-windows) 1)
-	   (delete-window)
-	 nil))
+       (when (> (count-windows) 1)
+	   (delete-window)))
 
 (defun my/open-newline() (interactive)
-       (move-beginning-of-line 1) (open-line 1))
+       (beginning-of-line) (open-line 1))
 
 (defun my/transpose-to-next-line () (interactive)
        (next-line) (transpose-lines 1) (backward-char))
@@ -21,17 +20,16 @@
        (next-line) (transpose-lines -1) (backward-char))
 
 (defun my/repeat-current-line () (interactive)
-  (let ((beg (line-beginning-position))
-	(end (line-end-position)))
-	(kill-ring-save beg end))
-  (move-end-of-line 1) (newline) (yank))
+  (let ((line (buffer-substring-no-properties
+               (line-beginning-position) (line-end-position))))
+    (end-of-line) (newline) (insert line)))
 
 (defun my/tmp-run-command (cmd)
   (interactive "scommand: ")
   (let ((original-command compile-command))
     (compile cmd)
     (setq compile-command original-command))
-  (select-window (get-buffer-window"*compilation*")))
+  (select-window (get-buffer-window "*compilation*")))
 
 (global-set-key (kbd "C-h") (kbd "DEL"))
 (global-set-key (kbd "C-S-h") 'help)
