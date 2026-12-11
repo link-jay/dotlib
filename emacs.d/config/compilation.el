@@ -21,11 +21,6 @@
        ansi-color-cyan
        default])
 
-;; 面配色。使用 face-override-spec：它在 face 重算时最后应用，
-;; 优先级高于主题与 custom.el 里的 customized-face，所以换主题 / 重载主题
-;; 都不会丢色；同时不会被 Custom 记录、不会污染 custom.el。
-;; （ansi-color-bold 与 ansi-color-names-vector 不再设置：
-;;   前者 defface 默认就是 :weight bold，后者自 28 起已 obsolete。）
 (defconst my/ansi-face-specs
   '((ansi-color-red        (:foreground "#f43841" :weight bold)) ; ASAN 错误
     (ansi-color-green      (:foreground "#73c936"))              ; 成功

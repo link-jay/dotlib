@@ -37,7 +37,7 @@ int sundaySearch(char* main_str, char* sub_str) {
     if (k != -1) {
       current_pos += k;
     } else {
-      current_pos += sub_len;
+      current_pos += sub_len+1;
     }
   }
   FREE_HT(shift_table.buckets, shift_table.cap);
