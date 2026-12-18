@@ -34,6 +34,9 @@
 ;; 改光标
 (setq-default cursor-type 'bar)
 
+;; 取消响铃
+(setq ring-bell-function #'ignore)
+
 ;; 翻页
 ;;(setq next-screen-context-lines 13)
 
@@ -48,6 +51,9 @@
 
 ;; 自动检测外部文件改动
 (global-auto-revert-mode 1)
+
+;; 双窗移动文件
+(setq dired-dwim-target t)
 
 ;; 缓冲区去除ANSI码
 ;; (add-hook 'compilation-filter-hook
