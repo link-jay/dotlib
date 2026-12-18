@@ -1,13 +1,12 @@
 #
 # ~/.bashrc
 #
+export PATH="$PATH:$HOME/.local/bin/"
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
 PS1='\[\e[32;1m\]\u@\h \W\[\e[30;0m\]\$ \[\e[0m\]'
-
-PATH="$PATH:~/.local/bin/"
 
 export EDITOR=vim
 
