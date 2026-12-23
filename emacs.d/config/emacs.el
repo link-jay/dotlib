@@ -10,8 +10,11 @@
        (when (> (count-windows) 1)
 	   (delete-window)))
 
-(defun dot/open-newline() (interactive)
+(defun dot/open-newline () (interactive)
        (beginning-of-line) (open-line 1))
+
+(defun dot/open-nextline () (interactive)
+       (end-of-line) (newline))
 
 (defun dot/transpose-to-next-line () (interactive)
        (next-line) (transpose-lines 1) (backward-char))
@@ -49,13 +52,19 @@
 (global-set-key (kbd "C-x C-b") 'buffer-menu-other-window)
 (global-set-key (kbd "C-x k") 'dot/shut-window)
 (global-set-key (kbd "C-o") 'dot/open-newline)
+(global-set-key (kbd "M-o") 'dot/open-nextline)
 (global-set-key (kbd "M-n") 'dot/transpose-to-next-line)
 (global-set-key (kbd "M-p") 'dot/transpose-to-prev-line)
 
 ;; 模式快捷键
-(defun dot/mode-open-newline () (interactive)
+(defun dot/indent-open-newline () (interactive)
  (indent-for-tab-command)
  (dot/open-newline)
+ (indent-for-tab-command))
+
+(defun dot/indent-open-nextline () (interactive)
+ (indent-for-tab-command)
+ (dot/open-nextline)
  (indent-for-tab-command))
 
 (dolist (mode-hook '(c-mode-hook
@@ -65,14 +74,18 @@
 		graphviz-dot-mode-hook
 		zig-mode-hook))
   (add-hook mode-hook
-	    (lambda () (local-set-key (kbd "C-o") 'dot/mode-open-newline))))
+	    (lambda ()
+	      (local-set-key (kbd "C-o") 'dot/indent-open-newline)
+	      (local-set-key (kbd "M-o") 'dot/indent-open-nextline))
+	    ))
 
 (add-hook 'mhtml-mode-hook (lambda () (local-set-key (kbd "M-i") 'facemenu-keymap)))
 
 (add-hook 'markdown-mode-hook
 	  (lambda ()
 	    (local-set-key (kbd "M-n") 'dot/transpose-to-next-line)
-	    (local-set-key (kbd "M-p") 'dot/transpose-to-prev-line)))
+	    (local-set-key (kbd "M-p") 'dot/transpose-to-prev-line))
+	  )
 
 ;; multiple-cursors
 (global-set-key (kbd "C->") 'mc/mark-next-like-this-word)
