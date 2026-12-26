@@ -27,6 +27,12 @@
                (line-beginning-position) (line-end-position))))
     (end-of-line) (newline) (insert line)))
 
+(defun dot/split-window-above (&optional size) (interactive "P")
+       (split-window nil size 'above))
+
+(defun dot/split-window-left (&optional size) (interactive "P")
+       (split-window nil size 'left))
+
 (defun dot/tmp-run-command (cmd)
   (interactive "scommand: ")
   (let ((original-command compile-command))
@@ -49,12 +55,14 @@
 (global-set-key (kbd "C-<f12>") 'gdb-many-windows)
 (global-set-key (kbd "M-g i") (kbd "M-x imenu RET"))
 (global-set-key (kbd "C-x b") 'mode-line-other-buffer)
-(global-set-key (kbd "C-x C-b") 'buffer-menu-other-window)
+(global-set-key (kbd "C-x C-b") 'switch-to-buffer)
 (global-set-key (kbd "C-x k") 'dot/shut-window)
 (global-set-key (kbd "C-o") 'dot/open-newline)
 (global-set-key (kbd "M-o") 'dot/open-nextline)
 (global-set-key (kbd "M-n") 'dot/transpose-to-next-line)
 (global-set-key (kbd "M-p") 'dot/transpose-to-prev-line)
+(global-set-key (kbd "C-x 2") 'dot/split-window-above)
+(global-set-key (kbd "C-x 3") 'dot/split-window-left)
 
 ;; 模式快捷键
 (defun dot/indent-open-newline () (interactive)
